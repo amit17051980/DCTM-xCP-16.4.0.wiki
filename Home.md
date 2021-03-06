@@ -218,3 +218,6 @@ It was noticed that the docker entry-point scripts are excluding bpm.ear from de
 
 `docker exec documentum-cs su - dmadmin -c 'cd /opt/dctm_docker/scripts/; sed -i s/bpm.ear/why-bpm.ear/g start_all_services.sh'`
 
+# Appendix - ACS is failing to open files in DA/xCP
+Please update the hosts file to add `<DOCKER_HOST_IP> documentum-cs`
+OR
