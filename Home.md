@@ -135,7 +135,11 @@ docker cp media-files/process_engine_linux.tar documentum-cs:/opt/dctm_docker/PE
 docker cp media-files/pe.properties documentum-cs:/opt/dctm_docker/PE/
 docker exec documentum-cs su - dmadmin -c 'cd /opt/dctm_docker/PE/; tar -xvf process_engine_linux.tar; chmod 775 peSetup.bin'
 docker exec documentum-cs su - dmadmin -c 'rm -rf /opt/dctm_docker/PE/process_engine_linux.tar'
+docker exec documentum-cs su - dmadmin -c 'cd /opt/dctm/wildfly9.0.1/server/; ./stopMethodServer.sh'
+sleep 5s
 docker exec documentum-cs su - dmadmin -c 'cd /opt/dctm_docker/PE/; ./peSetup.bin -f pe.properties'
+sleep 10s
+docker restart documentum-cs
 ```
 
 # Create xCP App Container
