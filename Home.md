@@ -213,3 +213,8 @@ Please update xDA Environment for below things in case of the DM_SESSION_RPC iss
 1. Account Credentials
 2. AppHost Endpoint Credentials
 
+# Appendix - BPM EAR Not Auto Deploying Post Restart
+It was noticed that the docker entry-point scripts are excluding bpm.ear from deploying on startup of docker services. To tackle this I have used below command during Process Engine installation. This leaves the trace in-place but prevent bpm.ear from exclusion list. Possibly there is a reason, but I've not seen any impact on my xCP Applications etc.
+
+`docker exec documentum-cs su - dmadmin -c 'cd /opt/dctm_docker/scripts/; sed -i s/bpm.ear/why-bpm.ear/g start_all_services.sh'`
+
