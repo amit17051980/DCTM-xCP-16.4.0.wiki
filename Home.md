@@ -148,6 +148,16 @@ docker cp media-files/tomcat-users.xml documentum-xcp:/usr/local/tomcat/conf/
 docker cp media-files/custom-conf documentum-xcp:/usr/local/tomcat/
 docker restart documentum-xcp
 ```
+**Note**: Please review `media-files/context.xml` to allow right IP prefixes. This should allow xDA node to deploy WAR file on tomcat server using manager command line. Also review files on `media-files/custom-conf` folder.
+```
+E.g.,
+<Context antiResourceLocking="false" privileged="true" >
+  <Valve className="org.apache.catalina.valves.RemoteAddrValve"
+         allow="10\.\d+\.\d+\.\d+|192\.\d+\.\d+\.\d+" />
+  <Manager sessionAttributeValueClassNameFilter="java\.lang\.(?:Boolean|Integer|Long|Number|String)|org\.apache\.catalina\.filters\.CsrfPreventionFilter\$LruCache(?:\$1)?|java\.util\.(?:Linked)?HashMap"/>
+</Context>
+```
+
 
 # Create xDA Container
 Place xda and xda-tools inside xda-docker-build folder to create docker container for xda, and upload to your private registry. Please refer Dockerfile.
