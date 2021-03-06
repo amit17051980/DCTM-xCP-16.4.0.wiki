@@ -82,6 +82,7 @@ export LOCKBOX_PASSPHRASE=password
 ```bash
 source documentum-environment.profile
 docker login
+docker pull amit17051980/dctm-cs:16.4.0
 docker-compose -f CS-Docker-Compose_Stateless.yml up -d
 ```
 
