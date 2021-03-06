@@ -177,6 +177,7 @@ echo "xda-host = localhost" >>xda.properties
 echo "xda-port = 7000" >>xda.properties 
 echo "xda-schema = http" >>xda.properties 
 
+sleep 60s
 cd ../bin/
 ./configure-xda.sh
 ```
