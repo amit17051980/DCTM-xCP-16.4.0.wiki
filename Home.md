@@ -139,6 +139,7 @@ docker exec documentum-cs su - dmadmin -c 'cd /opt/dctm/wildfly9.0.1/server/; ./
 sleep 5s
 docker exec documentum-cs su - dmadmin -c 'cd /opt/dctm_docker/PE/; ./peSetup.bin -f pe.properties'
 sleep 10s
+docker exec documentum-cs su - dmadmin -c 'cd /opt/dctm_docker/scripts/; sed -i s/bpm.ear/why-bpm.ear/g start_all_services.sh'
 docker restart documentum-cs
 ```
 
