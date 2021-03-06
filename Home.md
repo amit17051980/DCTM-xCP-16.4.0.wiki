@@ -189,10 +189,10 @@ cd ../bin/
 
 # Create Documentum Administrator Container
 
-In this section we assume that you have **da** folder with all the relevant files in the **WEB-INF/classes**.
+In this section we assume that you have **media-files/da.war** with all the relevant files in the **WEB-INF/classes**.
 ```bash
 docker run --network dctm-dev -d --log-opt max-size=2m --log-opt max-file=2 --name documentum-da --hostname documentum-da -p 8080:8080 amit17051980/tomcat:7.0
-docker cp da documentum-da:/usr/local/tomcat/webapps/
+docker cp media-files/da.war documentum-da:/usr/local/tomcat/webapps/
 ```
 
 # Appendix - Enable SSL on Java Method Server
